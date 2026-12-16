@@ -1,0 +1,459 @@
+/* ============================================
+   My Learning Portfolio - shared styles
+   Same fonts and colors on every page.
+   ============================================ */
+
+:root {
+  --navy: #14213d;
+  --navy-2: #1f3263;
+  --teal: #0f9d8f;
+  --teal-light: #e3f6f3;
+  --orange: #f28c28;
+  --orange-light: #fff3e4;
+  --ink: #1d2433;
+  --muted: #5a6478;
+  --line: #dfe4ee;
+  --bg: #f6f8fc;
+  --white: #ffffff;
+  --radius: 14px;
+  --shadow: 0 4px 18px rgba(20, 33, 61, 0.08);
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--teal); }
+
+/* ---------- Header and menu ---------- */
+
+.site-header {
+  background: var(--navy);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-title {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.site-title .logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--teal);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  color: var(--white);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  color: #d6def0;
+  text-decoration: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.97rem;
+  display: block;
+}
+
+.nav-links a:hover { background: var(--navy-2); color: var(--white); }
+
+.nav-links a.active { background: var(--teal); color: var(--white); }
+
+/* ---------- Banner ---------- */
+
+.banner {
+  background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 55%, var(--teal) 130%);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.banner::after {
+  /* faint circuit-style dots */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.banner-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.2rem 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.banner h1 { margin: 0 0 0.4rem; font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.2; }
+
+.banner p { margin: 0; font-size: 1.15rem; color: #cfe0ff; max-width: 640px; }
+
+.banner .tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Main layout ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+section { margin-bottom: 2.75rem; }
+
+h2 {
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin: 0 0 0.9rem;
+  line-height: 1.3;
+}
+
+h3 { font-size: 1.2rem; color: var(--navy); margin: 0 0 0.5rem; }
+
+p { margin: 0 0 1rem; }
+
+.lead { font-size: 1.15rem; color: var(--ink); }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+
+.split {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.section-icon {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- Divider (Google Sites style tool) ---------- */
+
+.divider {
+  border: none;
+  height: 4px;
+  width: 80px;
+  background: linear-gradient(90deg, var(--teal), var(--orange));
+  border-radius: 4px;
+  margin: 2.5rem 0;
+}
+
+.divider.full { width: 100%; height: 1px; background: var(--line); }
+
+/* ---------- Buttons ---------- */
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; }
+
+.btn {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.75rem 1.4rem;
+  border-radius: 10px;
+  border: 2px solid var(--teal);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn:hover { transform: translateY(-2px); background: #0c8578; }
+
+.btn.outline { background: transparent; color: var(--teal); }
+
+.btn.outline:hover { background: var(--teal-light); }
+
+.btn.orange { background: var(--orange); border-color: var(--orange); }
+
+.btn.orange:hover { background: #db7816; }
+
+/* ---------- Lists ---------- */
+
+.tick-list { list-style: none; padding: 0; margin: 0; }
+
+.tick-list li {
+  padding: 0.55rem 0 0.55rem 2rem;
+  position: relative;
+  border-bottom: 1px dashed var(--line);
+}
+
+.tick-list li:last-child { border-bottom: none; }
+
+.tick-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  background: var(--teal);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+/* ---------- Quote ---------- */
+
+.quote {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem 2.2rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.5;
+  position: relative;
+}
+
+.quote::before {
+  content: "“";
+  font-size: 4.5rem;
+  color: var(--orange);
+  position: absolute;
+  top: -0.6rem;
+  left: 1rem;
+  line-height: 1;
+}
+
+.quote p { margin: 0 0 0 1.4rem; }
+
+.quote cite { display: block; margin: 0.8rem 0 0 1.4rem; font-size: 1rem; color: #9fb3d9; font-style: normal; font-weight: 500; }
+
+/* ---------- Highlight boxes ---------- */
+
+.fact-box {
+  background: var(--orange-light);
+  border-left: 6px solid var(--orange);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+}
+
+.fact-box h3 { color: #a0520a; }
+
+.example {
+  background: var(--teal-light);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-size: 0.97rem;
+  margin-top: 0.8rem;
+}
+
+.example strong { color: #0b6f65; }
+
+/* ---------- Steps (My AI Idea) ---------- */
+
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+.step {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.step::before {
+  counter-increment: step;
+  content: counter(step);
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.7rem;
+}
+
+/* ---------- Table (Google Sites style tool) ---------- */
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+th { background: var(--navy); color: var(--white); font-weight: 600; }
+
+tr:last-child td { border-bottom: none; }
+
+tbody tr:nth-child(even) { background: #fafbfe; }
+
+/* ---------- Collapsible sections (Google Sites style tool) ---------- */
+
+details {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  box-shadow: var(--shadow);
+}
+
+summary {
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+summary::after { content: "+"; font-size: 1.4rem; color: var(--teal); }
+
+details[open] summary::after { content: "–"; }
+
+details .details-body { padding: 0 1.25rem 1.1rem; }
+
+/* ---------- Timeline (Reflection stretch) ---------- */
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 3px solid var(--teal); }
+
+.timeline li { position: relative; padding: 0 0 1.5rem 0.6rem; }
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -2.35rem;
+  top: 0.3rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--teal);
+}
+
+.timeline .when { font-weight: 700; color: var(--teal); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--navy);
+  color: #9fb3d9;
+  text-align: center;
+  padding: 1.6rem 1.25rem;
+  font-size: 0.92rem;
+}
+
+.site-footer a { color: var(--white); }
+
+/* ---------- Phone and tablet ---------- */
+
+@media (max-width: 900px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--navy);
+    padding: 0.5rem 1rem 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a { padding: 0.75rem 0.9rem; }
+
+  .split, .grid-2, .grid-3, .steps { grid-template-columns: 1fr; }
+
+  .banner-inner { padding: 2.4rem 1.25rem; }
+
+  .quote { font-size: 1.15rem; padding: 1.6rem 1.5rem; }
+}
