@@ -487,3 +487,110 @@ details .details-body { padding: 0 1.25rem 1.1rem; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .card:hover, .step:hover, .btn:hover { transform: none; }
 }
+
+/* ---------- 3D model boxes ---------- */
+
+.scene {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(15, 157, 143, 0.22), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(242, 140, 40, 0.18), transparent 50%),
+    linear-gradient(160deg, #eef7f6, #e6ecf8);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  touch-action: pan-y;
+}
+
+.scene-warm {
+  background:
+    radial-gradient(circle at 25% 20%, rgba(242, 140, 40, 0.25), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(15, 157, 143, 0.18), transparent 50%),
+    linear-gradient(160deg, #fff6ea, #eef3fb);
+}
+
+.scene-dark {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(15, 157, 143, 0.45), transparent 60%),
+    linear-gradient(160deg, var(--navy), var(--navy-2));
+  border-color: var(--navy-2);
+}
+
+.scene img {
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  transition: opacity 0.4s;
+}
+
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: fade-in 0.8s ease both;
+}
+
+.scene.is-3d img { opacity: 0; }
+
+.scene-hint {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.scene-dark .scene-hint { background: rgba(255, 255, 255, 0.12); color: #cfe0ff; }
+
+.scene.is-3d .scene-hint { opacity: 1; }
+
+@media (hover: none) { .scene-hint { display: none; } }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Typing effect ---------- */
+
+.typer-line { font-size: 1.2rem; font-weight: 600; color: var(--muted); margin-top: -0.4rem; }
+
+.typer {
+  color: var(--teal);
+  border-right: 3px solid var(--orange);
+  padding-right: 3px;
+  animation: caret 0.9s steps(1) infinite;
+}
+
+@keyframes caret { 50% { border-color: transparent; } }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 3D tilt cards ---------- */
+
+.tilt { transform-style: preserve-3d; will-change: transform; }
+
+.tilt.tilting { transition: transform 0.08s linear, box-shadow 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .typer { animation: none; border-right: none; }
+  .scene canvas { animation: none; }
+}

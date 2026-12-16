@@ -40,4 +40,45 @@ document.addEventListener("DOMContentLoaded", function () {
       observer.observe(el);
     });
   }
+
+  // Typing effect: types and deletes each word in turn.
+  var typer = document.querySelector(".typer");
+  if (typer && !reduce) {
+    var words = typer.dataset.words.split("|");
+    var w = 0, len = words[0].length, deleting = true;
+    var tick = function () {
+      var word = words[w];
+      typer.textContent = word.slice(0, len);
+      var wait = deleting ? 45 : 85;
+      if (!deleting && len === word.length) { deleting = true; wait = 1600; }
+      else if (deleting && len === 0) { deleting = false; w = (w + 1) % words.length; wait = 300; }
+      else { len += deleting ? -1 : 1; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 1800);
+  }
+
+  // 3D tilt on cards when hovering with a mouse (not on touch screens).
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".card, .step").forEach(function (card) {
+      card.classList.add("tilt");
+      var frame = null;
+      card.addEventListener("pointermove", function (e) {
+        if (frame) return;
+        frame = requestAnimationFrame(function () {
+          frame = null;
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          card.classList.add("tilting");
+          card.style.transitionDelay = "0s";
+          card.style.transform = "perspective(800px) rotateX(" + (-y * 6) + "deg) rotateY(" + (x * 8) + "deg) translateY(-4px)";
+        });
+      });
+      card.addEventListener("pointerleave", function () {
+        card.classList.remove("tilting");
+        card.style.transform = "";
+      });
+    });
+  }
 });
